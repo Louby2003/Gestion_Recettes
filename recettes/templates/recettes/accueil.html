@@ -1,0 +1,158 @@
+{% extends 'recettes/base.html' %}
+
+{% block title %}
+Accueil
+{% endblock %}
+
+{% block content %}
+
+<div class="p-5 mb-5 bg-success text-white rounded">
+
+<h1>Bienvenue sur Gestion de recettes</h1>
+
+<p>
+Découvrez des recettes simples, rapides et délicieuses.
+</p>
+
+</div>
+
+
+<!-- Barre de recherche -->
+
+<form method="GET" class="row mb-4">
+
+    <div class="col-md-6">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Rechercher une recette..."
+            value="{{ recherche }}">
+    </div>
+
+
+    <div class="col-md-4">
+
+        <select name="categorie" class="form-select">
+
+            <option value="">
+                Toutes les catégories
+            </option>
+
+
+            {% for cat in categories %}
+
+            <option value="{{ cat.id }}"
+            
+            {% if categorie_selectionnee == cat.id|stringformat:"s" %}
+                selected
+            {% endif %}
+            
+            >
+
+                {{ cat.nom }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div class="col-md-2">
+
+        <button class="btn btn-success w-100">
+            Rechercher
+        </button>
+
+    </div>
+
+</form>
+
+
+
+<div class="row">
+
+
+{% for recette in recettes %}
+
+
+<div class="col-md-4 mb-4">
+
+
+<div class="card h-100 shadow">
+
+
+{% if recette.image %}
+
+<img src="{{ recette.image.url }}"
+class="card-img-top"
+height="250">
+
+{% endif %}
+
+
+
+<div class="card-body">
+
+
+<h4>
+{{ recette.titre }}
+</h4>
+
+
+<p>
+<strong>Catégorie :</strong>
+{{ recette.categorie }}
+</p>
+
+
+<p>
+<strong>Difficulté :</strong>
+{{ recette.difficulte }}
+</p>
+
+
+<p>
+<strong>Temps :</strong>
+{{ recette.temps_preparation }} minutes
+</p>
+
+
+
+<a href="{% url 'detail' recette.id %}"
+class="btn btn-success">
+
+Voir la recette
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+{% empty %}
+
+
+<div class="alert alert-warning">
+
+Aucune recette disponible.
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% endblock %}

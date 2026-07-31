@@ -1,0 +1,99 @@
+{% extends 'recettes/base.html' %}
+
+{% block title %}
+
+{{ recette.titre }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+{% if recette.image %}
+
+<img src="{{ recette.image.url }}"
+height="400"
+class="card-img-top">
+
+{% endif %}
+
+<div class="card-body">
+
+<h2>
+
+{{ recette.titre }}
+
+</h2>
+
+<hr>
+
+<p>
+
+<strong>Catégorie :</strong>
+
+{{ recette.categorie }}
+
+</p>
+
+<p>
+
+<strong>Description :</strong>
+
+{{ recette.description }}
+
+</p>
+
+<h4>
+
+Ingrédients
+
+</h4>
+
+<p>
+
+{{ recette.ingredients|linebreaks }}
+
+</p>
+
+<h4>
+
+Préparation
+
+</h4>
+
+<p>
+
+{{ recette.preparation|linebreaks }}
+
+</p>
+
+<p>
+
+<strong>Temps :</strong>
+
+{{ recette.temps_preparation }} minutes
+
+</p>
+
+<p>
+
+<strong>Difficulté :</strong>
+
+{{ recette.difficulte }}
+
+</p>
+
+<a href="/"
+
+class="btn btn-secondary">
+
+Retour
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}
